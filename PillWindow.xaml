@@ -1,0 +1,10 @@
+<Window x:Class="CueBar.PillWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" Topmost="True"
+        ShowInTaskbar="False" ShowActivated="False" SizeToContent="Width" Height="48" Left="-9999" Top="-9999"
+        FontFamily="{StaticResource Ui}" FontSize="13" UseLayoutRounding="True">
+  <!-- Fast unsichtbarer Hintergrund, damit auch die Lücken zwischen den Zahlen anklickbar sind -->
+  <Border x:Name="Surface" Background="#01808080" CornerRadius="4" Margin="0,4" Padding="4,0">
+    <StackPanel x:Name="Counters" Orientation="Horizontal" VerticalAlignment="Center"/>
+  </Border>
+</Window>

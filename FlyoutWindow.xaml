@@ -1,0 +1,37 @@
+<Window x:Class="CueBar.FlyoutWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CueBar"
+        WindowStyle="None" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False" SizeToContent="Height" Width="400" MaxHeight="640"
+        Background="{DynamicResource Back}" Foreground="{DynamicResource Text}" FontFamily="{StaticResource Ui}" FontSize="13"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" Left="-9999" Top="-9999">
+  <Window.Resources>
+    <Style x:Key="Row" TargetType="Button">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4" Padding="9,7">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Text}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8">
+    <DockPanel>
+      <Border x:Name="UsageBar" DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="18,9,18,11">
+        <Grid x:Name="UsageGrid"/>
+      </Border>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel x:Name="List" Margin="8,4,8,8"/>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</Window>
