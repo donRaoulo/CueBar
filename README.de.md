@@ -21,27 +21,23 @@ zählt, wie viele Sitzungen auf dich warten, noch laufen oder vor Kurzem fertig 
 - **Schutz vor Fehlklicks:** Bei riskanten Befehlen wie Löschen oder Force-Push musst du „Erlauben“ gedrückt halten.
 - **Tastenkürzel:** `Strg+Alt+W` öffnet die dringendste Sitzung. Das Kürzel lässt sich ändern.
 - **Benachrichtigungen:** wenn Claude auf dich wartet oder nach langer Arbeit fertig ist, aber nicht, solange du Claude vor dir hast.
-- **Hängende Sitzungen:** Eine orange Uhr markiert Sitzungen, die seit 15 Minuten nichts geschrieben haben.
+- **Hängende Sitzungen:** Eine orange Uhr markiert Sitzungen, die seit 15 Minuten nichts geschrieben haben. Auch der Pfeil in der Taskleiste wird dann orange.
 - **Kontingent:** zeigt, wie viel du vom 5-Stunden- und vom Wochenlimit verbraucht hast.
 - **Sprache:** wie Windows. Deutsch bei deutschem Windows, sonst Englisch.
 
 ## Installation
 
-Du brauchst Windows 11 (x64), das [.NET 11 SDK](https://dotnet.microsoft.com/download) und die Claude-Desktop-App.
-Sitzungen im Terminal werden auch angezeigt, aber mit weniger Funktionen.
+Du brauchst Windows 11 (x64) und die Claude-Desktop-App. Sitzungen im Terminal werden auch angezeigt, aber mit weniger
+Funktionen.
 
-1. CueBar bauen und starten:
-
-   ```powershell
-   git clone https://github.com/donRaoulo/CueBar.git
-   cd CueBar
-   dotnet publish -c Release -o publish
-   .\publish\CueBar.exe
-   ```
+1. Installiere zwei kostenlose Laufzeiten von Microsofts [.NET-11-Seite](https://dotnet.microsoft.com/download/dotnet/11.0),
+   beide für Windows x64: die **.NET Desktop Runtime** und die **ASP.NET Core Runtime**. Lade dann `CueBar-win-x64.zip` aus
+   dem [neuesten Release](https://github.com/donRaoulo/CueBar/releases/latest) herunter, entpacke es in einen Ordner deiner
+   Wahl und starte `CueBar.exe`. Die App ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
 
 2. Damit du Fragen und Freigaben in der Taskleiste beantworten kannst, trägst du diesen Hook in
    `%USERPROFILE%\.claude\settings.json` ein. Gibt es dort schon einen Abschnitt `hooks`, ergänzt du nur den Teil
-   `PermissionRequest`. Das Kennwort legt CueBar beim ersten Start an. Es steht als `Token` in `publish\settings.json`.
+   `PermissionRequest`. Das Kennwort legt CueBar beim ersten Start an. Es steht als `Token` in `settings.json` neben `CueBar.exe`.
 
    ```json
    {
@@ -64,6 +60,17 @@ Sitzungen im Terminal werden auch angezeigt, aber mit weniger Funktionen.
 
 Auch ohne den Hook zeigt CueBar alle Sitzungen an und kann auf fertige Runden antworten.
 
+## Selbst bauen
+
+Du brauchst das [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
+
+```powershell
+git clone https://github.com/donRaoulo/CueBar.git
+cd CueBar
+dotnet publish src -c Release -o publish
+.\publish\CueBar.exe
+```
+
 ## Bedienung
 
 | Aktion | Wirkung |
@@ -85,7 +92,7 @@ Auch ohne den Hook zeigt CueBar alle Sitzungen an und kann auf fertige Runden an
 - **Pläne** werden angezeigt, aber du gibst sie in Claude frei.
 - **Die Warnung vor riskanten Befehlen** sucht nach bekannten Mustern. Sie ist keine Sicherheitsprüfung.
 - **Die gelesenen Dateien sind nicht dokumentiert.** Ein Update von Claude kann CueBar stören. Anzupassen sind dann
-  `SessionMonitor.cs`, `Transcript.cs` und `ClaudeSender.cs`.
+  `SessionMonitor.cs`, `Transcript.cs` und `ClaudeSender.cs` im Ordner `src`.
 
 **Etwas klappt nicht?** Fehler stehen in `error.log` neben `CueBar.exe`. `CueBar.exe --dump status.json` speichert, was
 CueBar gerade erkennt. Beide Dateien können Projektnamen enthalten, also sieh sie durch, bevor du sie weitergibst.
