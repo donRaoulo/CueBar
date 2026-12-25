@@ -92,4 +92,6 @@ what CueBar currently detects. Both files can contain project names, so check th
 
 ---
 
+Released under the [MIT License](LICENSE).
+
 CueBar is an independent project and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.

@@ -92,4 +92,6 @@ CueBar gerade erkennt. Beide Dateien können Projektnamen enthalten, also sieh s
 
 ---
 
+Veröffentlicht unter der [MIT-Lizenz](LICENSE).
+
 CueBar ist ein unabhängiges Projekt und steht in keiner Verbindung zu Anthropic. Claude ist eine Marke von Anthropic.
