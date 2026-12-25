@@ -2,7 +2,7 @@
 <h1 align="center">CueBar</h1>
 <p align="center">See on the Windows 11 taskbar which Claude Code sessions need you, and answer them right there.</p>
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
-<p align="center"><img src="docs/images/taskbar-en.png" height="52" alt="CueBar on the taskbar: 2 waiting, 2 running, 1 finished"></p>
+<p align="center"><img src="docs/images/taskbar-de.png" height="52" alt="CueBar on the taskbar: 2 waiting, 2 running, 1 finished"></p>
 
 In the theater, a cue light tells people backstage when it is their turn. CueBar does the same for Claude Code: it
 counts the sessions that are waiting for you, still running, or recently finished.
