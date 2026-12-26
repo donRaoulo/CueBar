@@ -71,6 +71,7 @@ public partial class PillWindow : Window
 
         Every(TimeSpan.FromMilliseconds(300), Place);
         Every(TimeSpan.FromSeconds(1), Refresh);
+        Every(TimeSpan.FromSeconds(30), () => ClaudeTray.OpenDaily(_settings));
         Refresh();
     }
 

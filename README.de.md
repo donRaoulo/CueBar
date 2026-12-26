@@ -89,6 +89,9 @@ dotnet publish src -c Release -o publish
 - **Fertige Runden:** Dafür hat Claude Code keinen Hook. CueBar öffnet die Sitzung in Claude, fügt deine Antwort ein und
   drückt Enter, aber nur, wenn das richtige Fenster vorn ist und genau deine Antwort im Eingabefeld steht. Sonst bleibt
   sie in der Zwischenablage.
+- **Der Verbrauch** kommt aus der Claude-App. Sie aktualisiert ihn nur, wenn ihr Symbol neben der Uhr in den letzten
+  24 Stunden mit rechts angeklickt wurde. CueBar schickt ihr diesen Klick deshalb einmal am Tag im Hintergrund. Fehlt ein
+  aktueller Wert, sagt CueBar das.
 - **Pläne** werden angezeigt, aber du gibst sie in Claude frei.
 - **Die Warnung vor riskanten Befehlen** sucht nach bekannten Mustern. Sie ist keine Sicherheitsprüfung.
 - **Die gelesenen Dateien sind nicht dokumentiert.** Ein Update von Claude kann CueBar stören. Anzupassen sind dann

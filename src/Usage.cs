@@ -3,9 +3,14 @@ using System.Text.Json;
 
 namespace CueBar;
 
-/// <summary>Verbrauch des Claude-Kontingents in Prozent, so wie ihn die Desktop-App zuletzt notiert hat (etwa alle 15 Minuten).</summary>
+/// <summary>Verbrauch des Claude-Kontingents in Prozent, so wie ihn die Desktop-App zuletzt notiert hat.</summary>
 public record Usage(int? FiveHours, int Week, DateTimeOffset At)
 {
+    /// <summary>
+    /// Die Desktop-App schreibt mindestens alle 15 Minuten, solange sie läuft und ihre Abfrage nicht pausiert (siehe ClaudeTray).
+    /// </summary>
+    public bool Outdated => DateTimeOffset.Now - At > TimeSpan.FromMinutes(20);
+
     public static Usage? Read()
     {
         try

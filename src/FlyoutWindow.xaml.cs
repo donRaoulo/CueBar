@@ -64,7 +64,7 @@ public partial class FlyoutWindow : Window
     void Render()
     {
         var dark = Theme.Dark("AppsUseLightTheme");
-        var key = dark + $"{_usage}" + string.Join("|", _sessions.Select(s => $"{s.Id}{s.Title}{s.State}{s.Detail}{Ago(s.Since)}"));
+        var key = dark + $"{_usage}{_usage?.Outdated}" + string.Join("|", _sessions.Select(s => $"{s.Id}{s.Title}{s.State}{s.Detail}{Ago(s.Since)}"));
         if (key == _shown) return;
         _shown = key;
         Theme.Apply(Resources, dark);
@@ -91,6 +91,16 @@ public partial class FlyoutWindow : Window
         UsageGrid.ColumnDefinitions.Clear();
         UsageBar.Visibility = _usage == null ? Visibility.Collapsed : Visibility.Visible;
         if (_usage is not { } usage) return;
+        if (usage.Outdated)
+        {
+            // Ein alter Wert sieht als Balken wie der aktuelle Stand aus.
+            var at = usage.At.Date == DateTime.Today ? $"{usage.At:HH:mm}" : T(usage.At.ToString("MMM d, HH:mm", System.Globalization.CultureInfo.InvariantCulture), $"{usage.At:dd.MM. HH:mm}");
+            var hint = Text(T($"Usage unknown, last updated {at}. The Claude app is not providing a new value right now.", $"Verbrauch unbekannt, letzter Stand {at}. Die Claude-App liefert gerade keinen neuen Wert."), "Muted", 12, default);
+            hint.TextWrapping = TextWrapping.Wrap;
+            UsageGrid.Children.Add(hint);
+            UsageGrid.ToolTip = null;
+            return;
+        }
         var limits = new List<(string Name, int Percent)> { (T("Week", "Woche"), usage.Week) };
         if (usage.FiveHours is { } five) limits.Insert(0, (T("5 hours", "5 Stunden"), five));
         foreach (var (name, percent) in limits)

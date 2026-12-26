@@ -88,6 +88,9 @@ dotnet publish src -c Release -o publish
 - **Finished turns:** Claude Code has no hook for these. CueBar opens the session in Claude, pastes your answer and
   presses Enter, but only if the right window is in front and exactly your answer is in the message box. Otherwise the
   answer stays on the clipboard.
+- **Usage** comes from the Claude app, which stops updating it unless its icon next to the clock was right-clicked within
+  the last 24 hours. CueBar therefore sends the app that click once a day, in the background. If there is no recent value,
+  CueBar says so.
 - **Plans** are shown, but you approve them in Claude.
 - **The warning for risky commands** looks for known patterns. It is not a security check.
 - **The files it reads are not documented.** An update to Claude can break CueBar. `SessionMonitor.cs`, `Transcript.cs`

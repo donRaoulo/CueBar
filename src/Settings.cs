@@ -13,6 +13,8 @@ public class Settings
     public bool Hotkey { get; set; } = true;
     public Shortcut Shortcut { get; set; } = DefaultShortcut;
     public static Shortcut DefaultShortcut => new(3, 'W'); // Strg+Alt+W
+    /// <summary>Wann CueBar zuletzt das Symbol der Claude-App angeklickt hat, siehe ClaudeTray.</summary>
+    public DateTimeOffset? TrayOpened { get; set; }
     /// <summary>Muss mit dem Header im Hook-Eintrag in ~/.claude/settings.json übereinstimmen.</summary>
     public string Token { get; set; } = "";
 

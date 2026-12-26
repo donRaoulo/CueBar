@@ -53,11 +53,14 @@ static partial class Native
         return title.ToString();
     }
 
-    public static bool ClaudeInForeground()
+    public static bool ClaudeInForeground() => ProcessName(GetForegroundWindow()) == "claude";
+
+    /// <summary>Kleingeschrieben, leer bei einem inzwischen beendeten Prozess.</summary>
+    public static string ProcessName(IntPtr window)
     {
-        GetWindowThreadProcessId(GetForegroundWindow(), out var pid);
-        try { using var p = System.Diagnostics.Process.GetProcessById((int)pid); return p.ProcessName.Equals("claude", StringComparison.OrdinalIgnoreCase); }
-        catch (ArgumentException) { return false; }
+        GetWindowThreadProcessId(window, out var pid);
+        try { using var p = System.Diagnostics.Process.GetProcessById((int)pid); return p.ProcessName.ToLowerInvariant(); }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException) { return ""; }
     }
 
     static readonly IntPtr Topmost = new(-1);
